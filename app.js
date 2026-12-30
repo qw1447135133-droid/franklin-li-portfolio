@@ -1,0 +1,185 @@
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const asset=file=>window.portfolioAssets?.[file]||'assets/'+file;
+const bar=$('#topbar'), nav=$('#navigation'), menu=$('#menuButton');
+function setMenu(state=false){
+ bar.classList.toggle('expanded',state);
+ menu.setAttribute('aria-expanded',String(state));
+ menu.setAttribute('aria-label',state?'关闭导航':'打开导航');
+ menu.innerHTML=icon(state?'close':'menu');
+}
+menu.onclick=()=>setMenu(!bar.classList.contains('expanded'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape') setMenu()});
+document.addEventListener('click',e=>{if(!e.composedPath().includes(menu)&&bar.classList.contains('expanded')) setMenu()});
+const sections=$$('main>section'),links=$$('#navigation a');
+function scrollState(){
+ bar.classList.toggle('solid',scrollY>30);
+ let visible=sections.filter(s=>s.getBoundingClientRect().top<=Math.min(innerHeight*.4,200)).pop()||sections[0];
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-18)visible=sections[sections.length-1];
+ links.forEach(a=>{
+  if(a.hash==='#'+visible.id)a.setAttribute('aria-current','location');
+  else a.removeAttribute('aria-current');
+ });
+}
+addEventListener('scroll',scrollState,{passive:true});
+addEventListener('resize',scrollState);
+const clock=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){$('#time').textContent=clock.format(Date.now())}
+tick();setInterval(tick,1000);
+function openDialog(id){
+ const d=$('#'+id), current=$('dialog[open]');
+ if(current)current.close();
+ setMenu(); d.showModal();d.scrollTop=0;
+}
+let toastTimer;
+function toast(message){
+ const t=$('#toast');($('dialog[open]')||document.body).append(t);
+ t.textContent=message;t.classList.add('on');clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove('on'),2350);
+}
+$$('dialog').forEach(d=>{
+ d.querySelector('.dismiss').onclick=()=>d.close();
+ d.addEventListener('click',e=>{
+  const b=d.getBoundingClientRect();
+  if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) d.close();
+ });
+ d.addEventListener('close',()=>{
+  d.querySelectorAll('video').forEach(v=>v.pause());
+  if(d.contains($('#toast')))$('#toast').classList.remove('on')
+ });
+});
+$$('[data-open]').forEach(b=>b.onclick=()=>openDialog(b.dataset.open));
+$$('[data-copy]').forEach(b=>b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(b.dataset.copy)}
+ catch{
+  const el=document.createElement('textarea');
+  el.value=b.dataset.copy;el.style.cssText='position:fixed;opacity:0;inset:0';
+  ($('dialog[open]')||document.body).append(el);el.select();
+  const ok=document.execCommand('copy');el.remove();
+  if(!ok){toast('请长按联系方式复制');return}
+ }
+ toast(b.dataset.copy.includes('@')?'已复制邮箱':'已复制手机号')
+});
+function network(){
+ let paths='',nodes='';
+ for(let i=0;i<38;i++){
+  const a=i/37;
+  paths+='<path d="M-40 '+(190+a*190)+' C 220 '+(220-a*360)+', 310 '+(640-a*370)+', 490 '+(210-a*47)+' S 780 '+(100+a*385)+' 950 124" fill="none" stroke="url(#beam)" stroke-width="1.55"/>';
+ }
+ [[227,146,54,'角色'],[476,231,65,'事件'],[707,123,50,'道具']].forEach(([x,y,r,name])=>{
+  nodes+='<g transform="translate('+x+' '+y+')"><circle r="'+(r+13)+'" fill="none" stroke="#cfb6ff" stroke-opacity=".38"/><circle r="'+r+'" fill="url(#gem)" stroke="#ddd9ff" stroke-width="2"/><circle r="'+(r-6)+'" fill="none" stroke="#efdeff" stroke-opacity=".38"/><text y="10" text-anchor="middle" font-size="29" font-weight="600" fill="#fff">'+name+'</text></g>';
+ });
+ return '<svg aria-hidden="true" class="network" viewBox="0 0 900 490" style="stroke:none"><defs><linearGradient id="beam"><stop stop-color="#3d8fff" stop-opacity="0.1"/><stop offset=".37" stop-color="#709dff" stop-opacity=".94"/><stop offset=".7" stop-color="#bb68ff" stop-opacity=".98"/><stop offset="1" stop-color="#6976ff" stop-opacity=".12"/></linearGradient><radialGradient id="gem" cx=".38" cy=".32" r=".74"><stop stop-color="#9ca9ff"/><stop offset=".25" stop-color="#6049b6"/><stop offset=".76" stop-color="#27125a"/><stop offset="1" stop-color="#8649f3"/></radialGradient></defs>'+paths+'<path d="M227 146 476 231 707 123" stroke="#f4e9ff" stroke-width="2.5" stroke-dasharray="5 9"/>'+nodes+'</svg>';
+}
+function card(p){
+ let visual;
+ if(p.id==='story')visual=network();
+ else if(p.id==='vecto')visual='<span class="phones">'+['dashboard.png','studio.png','threads.jpg'].map(f=>'<img src="'+asset(f)+'" alt="" loading="lazy">').join('')+'</span>';
+ else visual='<img alt="" loading="lazy" src="'+asset(p.photo)+'">';
+ return '<button class="project" data-project="'+p.id+'" aria-haspopup="dialog"><span class="preview '+p.id+'">'+visual+'</span><span class="project-name"><strong>'+p.name+'</strong>'+icon('plus')+'</span><span class="project-desc">'+p.tagline+'</span></button>';
+}
+const list=$('#project-list');
+list.innerHTML=projects.map(card).join('');
+list.onclick=e=>{const b=e.target.closest('[data-project]');if(b)showProject(b.dataset.project)};
+$$('.filter button').forEach(b=>b.onclick=()=>{
+ const tag=b.dataset.tag;
+ $$('.filter button').forEach(x=>x.setAttribute('aria-pressed',String(b===x)));
+ list.classList.toggle('filtered',tag!=='all');
+ [...list.children].forEach((child,i)=>child.hidden=tag!=='all'&&!projects[i].tags.includes(tag));
+});
+function renderStory(){
+ const steps=[
+ ['姐姐交出钥匙','弟弟','姐姐习惯性地摸了摸包，想起早晨那次交接，转身拨通了弟弟的电话。'],
+ ['姐姐留着钥匙','姐姐','姐姐从包里摸出钥匙，拧开门锁，顺手按亮了玄关的灯。'],
+ ['弟弟归还钥匙','姐姐','姐姐拿出午后弟弟还给她的钥匙，打开了家门。']
+ ];
+ $('.case-visual').innerHTML='<div class="scene"><span class="scene-caption">剧情记忆 · 交互示例</span><p>姐弟俩只有一把家门钥匙。早晨，钥匙在姐姐手中。选择接下来发生的事件。</p><div class="scenario">'+steps.map(([title])=>'<button>'+title+'</button>').join('')+'</div><div class="result" aria-live="polite"></div><small>示例按预设剧情切换，演示状态如何约束下一场续写。</small></div>';
+ const update=i=>{
+  $$('.scenario button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  $('.scene .result').innerHTML='<b>当前持有人 · '+steps[i][1]+'</b><p>傍晚，姐姐独自回到家门前。'+steps[i][2]+'</p>';
+ };
+ $$('.scenario button').forEach((b,i)=>b.onclick=()=>update(i));update(0);
+}
+function gallery(p){
+ const narrow=p.id==='vecto';
+ const alt=i=>p.name+' · '+p.gallery[i][1];
+ $('.case-visual').innerHTML='<div class="gallery '+(narrow?'portrait':'')+'"><figure class="screen"></figure></div><div class="media-note"></div><div class="gallery-tabs" role="group" aria-label="切换项目画面">'+p.gallery.map(([,t])=>'<button>'+t+'</button>').join('')+'</div>';
+ const select=i=>{
+  const screen=$('.gallery .screen'),[file]=p.gallery[i],motion=p.motion?.[i],note=$('.media-note');
+  screen.querySelectorAll('video').forEach(v=>v.pause());
+  screen.replaceChildren();note.replaceChildren();note.hidden=!motion;
+  screen.classList.toggle('marked',file==='threads.jpg');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(motion?.kind==='video'){
+   const video=document.createElement('video');
+   video.controls=true;video.muted=true;video.loop=true;video.playsInline=true;video.preload='metadata';
+   video.poster=asset(motion.poster);video.setAttribute('aria-label',alt(i));
+   video.src=asset(file);screen.append(video);
+   if(!reduced)video.play().catch(()=>{});
+  }else{
+   const picture=document.createElement('img');picture.alt=alt(i);
+   picture.src=asset(motion?.kind==='animated'&&reduced?motion.poster:file);
+   screen.append(picture);
+   if(motion?.kind==='animated'){
+    let playing=!reduced;
+    const toggle=document.createElement('button');
+    const update=()=>{toggle.textContent=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-pressed',String(playing))};
+    toggle.onclick=()=>{playing=!playing;picture.src=asset(playing?file:motion.poster);update()};
+    update();note.append(toggle)
+   }
+  }
+  if(motion){const credit=document.createElement('span');credit.textContent=motion.credit;note.prepend(credit)}
+  $$('.gallery-tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ };
+ $$('.gallery-tabs button').forEach((b,i)=>b.onclick=()=>select(i));
+ select(0);
+}
+function showProject(id){
+ const p=projects.find(x=>x.id===id);
+ if(!p)return;
+ $$('#detail video').forEach(v=>v.pause());
+ const cta=p.url?'<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+icon('external')+'访问项目</a>':'<a class="btn primary" href="'+asset('narrative.pdf')+'" download="短剧脚本Agent-叙事世界模型案例.pdf">'+icon('download')+'下载案例 PDF</a>';
+ $('#detail').innerHTML='<p class="over">'+p.kicker+'</p><h2 id="project-title">'+p.name+'</h2><p class="case-sub">'+p.type+'</p><div class="case-intro">'+p.intro+'</div><div class="case-visual"></div><div class="detail-body">'+p.body.map(([h,d])=>'<h3>'+h+'</h3><p>'+d+'</p>').join('')+'</div><div class="actions">'+cta+'<button class="btn secondary" id="next-project">下一个项目</button></div>';
+ if(p.id==='story')renderStory();else gallery(p);
+ $('#next-project').onclick=()=>showProject(projects[(projects.indexOf(p)+1)%projects.length].id);
+ const d=$('#project');
+ if(!d.open)openDialog('project');
+ else{d.scrollTop=0;d.querySelector('.dismiss').focus({preventScroll:true})}
+}
+function suggestions(matches){
+ $('#suggestions').replaceChildren();
+ for(const item of matches){
+  const b=document.createElement('button'); b.textContent=item.q;
+  b.onclick=()=>{ $('#search-form input').value='';reply(item) };
+  $('#suggestions').append(b)
+ }
+}
+function reply(item){
+ const box=$('#answer');
+ if(!item){
+  box.textContent='简历中没有找到匹配的内容。可以换个关键词，或查看下面的问题。';
+  suggestions(faq.slice(0,5));return;
+ }
+ const isProject=projects.some(p=>p.id===item.target);
+ const labels={work:'浏览作品',experience:'查看工作经历',skills:'查看技能',about:'了解更多',contact:'联系方式',downloads:'选择简历版本'};
+ box.innerHTML='<strong>'+item.q+'</strong><p>'+item.a+'</p><button>'+(isProject?'查看项目':labels[item.target])+'</button>';
+ box.querySelector('button').onclick=()=>{
+  if(isProject)return showProject(item.target);
+  if(['contact','downloads'].includes(item.target))return openDialog(item.target);
+  $('#answers').close();location.hash=item.target;
+  document.getElementById(item.target).scrollIntoView();
+ };
+ suggestions(faq.filter(x=>x!==item).slice(0,3));
+ $('#answers').scrollTop=0;
+}
+suggestions(faq.slice(0,5));
+$('#search-form').onsubmit=e=>{
+ e.preventDefault();
+ const query=$('#search-form input').value.trim().toLowerCase();
+ if(!query)return;
+ const score=item=>item.keys.reduce((s,k)=>s+(query.includes(k)?k.length:0),0);
+ const best=faq.slice().sort((a,b)=>score(b)-score(a))[0];
+ reply(score(best)>0?best:null);
+};
+scrollState();

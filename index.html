@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050709">
+<meta name="robots" content="noindex,nofollow">
+<title>李侃烨 Franklin Li · 技术型 AI 产品经理</title>
+<meta name="description" content="李侃烨，技术型 AI 产品经理。探索我在 AI Agent、企业 SaaS、三维动画与产品交互领域的工作与作品。">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/neural.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="projects.js"></script>
+<script defer src="app.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.7" width="19" height="14.6" rx="3"/><path d="m3.5 6.4 7.2 5.4c.9.6 1.7.6 2.6 0l7.2-5.4"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14.4 4 9a8 8 0 1 1 16 0c0 5.4-8 13-8 13Z"/><circle cx="12" cy="9" r="2.8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 4.5V4a1.5 1.5 0 0 0-1.5-1.5h-9A2 2 0 0 0 2.5 4.5v9A1.5 1.5 0 0 0 4 15h1"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6.3 3.1l2.8 4c.4.6.2 1.4-.3 1.9l-1.4 1.3a14 14 0 0 0 6.4 6.3l1.3-1.4c.5-.5 1.2-.7 1.9-.3l4 2.7c.4.4.5 1.1.2 1.6l-1.4 1.6c-3.9 4-20.9-12.7-16.5-16.6l1.4-1.3c.5-.5 1.1-.4 1.6.2Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM13 2v6h6M8 13h7m-7 4h5"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#work">跳至作品</a>
+<header id="topbar">
+ <div class="wrap bar">
+  <a href="#home" class="brand" aria-label="Franklin Li 首页"><img src="logo.svg" alt="">Franklin Li</a>
+  <nav id="navigation" aria-label="主导航">
+   <a href="#home" aria-current="location">首页</a>
+   <a href="#work">精选项目</a>
+   <a href="#experience">工作经历</a>
+   <a href="#skills">核心技能</a>
+   <a href="#about">关于我</a>
+  </nav>
+  <div class="tools">
+   <button class="contact-button" data-open="contact"><svg><use href="#mail"/></svg>联系我</button>
+   <button id="menuButton" aria-controls="navigation" aria-expanded="false" aria-label="打开导航"><svg><use href="#menu"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section id="home" class="hero" aria-label="个人简介">
+  <div class="art" aria-hidden="true"><img id="neural" src="assets/neural.webp" width="1536" height="1024" fetchpriority="high" alt=""></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="wrap hero-frame">
+   <div class="intro">
+    <div class="kicker"><i></i>HELLO, I’M FRANKLIN</div>
+    <h1>李侃烨<span class="period"></span></h1>
+    <p class="role">技术型 AI 产品经理</p>
+    <p class="focus">AI Agent <b>/</b> 产品设计 <b>/</b> 全流程交付</p>
+    <div class="actions">
+     <a class="btn primary" href="#work"><svg><use href="#grid"/></svg>查看作品</a>
+     <button class="btn secondary" data-open="downloads"><svg><use href="#download"/></svg>下载简历</button>
+    </div>
+   </div>
+   <div class="hero-bottom">
+    <div class="local"><span><svg><use href="#pin"/></svg>中国 · 杭州</span><i></i><span><svg><use href="#clock"/></svg><time id="time"></time> <small>UTC+8</small></span></div>
+    <a class="scroll-hint" href="#work" aria-label="向下浏览作品"><span></span>SCROLL</a>
+    <button id="motion" title="暂停粒子动效" aria-label="暂停粒子动效"><i></i></button>
+   </div>
+  </div>
+  <button class="ask" data-open="answers" aria-label="问问 Franklin" title="问问 Franklin"><span class="orb"></span><span>问问 Franklin</span></button>
+ </section>
+ <section id="work" class="section wrap">
+  <div class="head">
+   <div><p class="over">SELECTED WORK</p><h2>精选项目</h2></div>
+   <div class="filter" role="group" aria-label="按领域筛选项目">
+    <button aria-pressed="true" data-tag="all">全部</button><button aria-pressed="false" data-tag="ai">AI 应用</button><button aria-pressed="false" data-tag="product">企业服务</button><button aria-pressed="false" data-tag="design">交互设计</button>
+   </div>
+  </div>
+  <div class="projects" id="project-list"></div>
+ </section>
+ <section id="experience" class="section wrap layout">
+  <div><p class="over">EXPERIENCE</p><h2>工作经历</h2></div>
+  <div class="timeline">
+   <article>
+    <div class="job-title"><h3>技术型 AI 产品经理</h3><time>2026.04 — 至今</time></div>
+    <p class="company">貝伯盈智慧運營有限公司 <span>台湾</span></p>
+    <p>面向内容运营团队和连锁门店，规划 AI 应用与企业级 SaaS 产品。独立完成需求分析、交互设计、全栈开发和部署上线，根据业务反馈持续迭代。</p>
+   </article>
+   <article>
+    <div class="job-title"><h3>AI 项目落地产品经理</h3><time>2025.11 — 2026.04</time></div>
+    <p class="company">协创数据技术股份有限公司（峰云视界）</p>
+    <p>负责 CreaFlow 的产品设计与开发，为企业客户搭建由 Agent 驱动的自动化创作平台。在 PRD 中明确创作流程、角色权限和验收标准，协调研发与测试团队完成版本交付。</p>
+   </article>
+   <article>
+    <div class="job-title"><h3>三维动画师</h3><time>2023.09 — 2025.10</time></div>
+    <p class="company">旭杰威特商贸有限公司</p>
+    <p>负责产品三维动画的设计、制作与后期合成。通过镜头运动与剪辑节奏展示产品外观和功能。</p>
+   </article>
+  </div>
+ </section>
+ <section id="skills" class="section wrap layout">
+  <div><p class="over">EXPERTISE</p><h2>核心技能</h2></div>
+  <dl class="stack">
+   <div><dt>AI Agent</dt><dd>本体建模、上下文工程、状态管理、任务编排、工具调用、RAG、MCP</dd></div>
+   <div><dt>产品设计</dt><dd>需求分析、Figma 交互原型、角色权限设计、版本规划与验收</dd></div>
+   <div><dt>全栈开发</dt><dd>HTML、Node.js、Python、Java、SQL 数据库</dd></div>
+   <div><dt>开发工具</dt><dd>Claude Code、Codex、VS Code、GitHub</dd></div>
+   <div><dt>三维动画</dt><dd>C4D 与 Blender 产品动画制作、After Effects 后期合成、Premiere Pro 视频剪辑</dd></div>
+  </dl>
+ </section>
+ <section id="about" class="section wrap layout">
+  <div><p class="over">ABOUT ME</p><h2>关于我</h2></div>
+  <div class="bio">
+   <img src="assets/franklin.jpg" loading="lazy" width="640" height="640" alt="李侃烨的黑白肖像">
+   <div><h3>李侃烨 <span>Franklin Li</span></h3>
+    <p>我在杭州，做过两年多的三维产品动画。以前，我用镜头解释产品如何工作。现在，我把同样的观察力用在交互设计上，找出用户在哪一步遇到了困难。</p>
+    <p>面对新的 AI 需求，我会先权衡用户价值与实施成本，再用 Vibe Coding 搭建原型，验证关键流程，独立完成开发与上线。</p>
+    <div class="school"><b>南昌大学共青学院</b><span>环境设计 · 本科</span><time>2020.09 — 2024.06</time></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap">
+  <p class="over">GET IN TOUCH</p><h2>联系我</h2>
+  <div class="footer-actions"><a href="mailto:1447135133@qq.com">1447135133@qq.com</a><button class="round" data-copy="1447135133@qq.com" aria-label="复制邮箱"><svg><use href="#copy"/></svg></button></div>
+  <div class="end"><span>© Franklin Li</span><button data-open="answers">问问 Franklin</button><button data-open="downloads">下载简历</button><a href="#home">返回顶部</a></div>
+ </div>
+</footer>
+<dialog id="downloads" class="mini" aria-labelledby="downloads-title">
+ <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <p class="over">RÉSUMÉ</p><h2 id="downloads-title">下载简历</h2>
+ <a class="option" href="assets/resume.pdf" download="李侃烨-技术型AI产品经理-单页简历.pdf"><svg><use href="#file"/></svg><span>单页简历<small>PDF · 1 页</small></span><svg><use href="#download"/></svg></a>
+ <a class="option" href="assets/portfolio.pdf" download="李侃烨-技术型AI产品经理-简历及作品集.pdf"><svg><use href="#file"/></svg><span>简历及作品集<small>PDF · 3 页，含项目截图与链接</small></span><svg><use href="#download"/></svg></a>
+</dialog>
+<dialog id="contact" class="mini" aria-labelledby="contact-title">
+ <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <p class="over">CONTACT</p><h2 id="contact-title">联系李侃烨</h2>
+ <div class="option"><svg><use href="#mail"/></svg><a href="mailto:1447135133@qq.com"><small>邮箱</small>1447135133@qq.com</a><button class="round" data-copy="1447135133@qq.com" aria-label="复制邮箱"><svg><use href="#copy"/></svg></button></div>
+ <div class="option"><svg><use href="#phone"/></svg><a href="tel:+8618057685515"><small>手机</small>+86 180 5768 5515</a><button class="round" data-copy="18057685515" aria-label="复制手机号"><svg><use href="#copy"/></svg></button></div>
+</dialog>
+<dialog id="project" aria-labelledby="project-title">
+ <button class="round dismiss" aria-label="关闭项目"><svg><use href="#close"/></svg></button>
+ <div id="detail"></div>
+</dialog>
+<dialog id="answers" class="mini" aria-labelledby="answers-title">
+ <button class="round dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <h2 id="answers-title"><span class="orb"></span>问问 Franklin</h2>
+ <p class="query-desc">从简历中查找答案，问题只在当前设备处理。</p>
+ <form id="search-form"><input type="search" aria-label="搜索简历" placeholder="输入关键词，如 Agent、产品经验" maxlength="80" autocomplete="off" required><button aria-label="搜索"><svg><use href="#search"/></svg></button></form>
+ <div id="answer" aria-live="polite"></div>
+ <div id="suggestions"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>请开启 JavaScript 浏览项目，或直接<a href="assets/portfolio.pdf">查看完整简历与作品集</a>。</noscript>
+</body>
+</html>

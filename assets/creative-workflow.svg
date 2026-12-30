@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-label="创作流程概念图，脚本经过 Agent 编排生成分镜">
+ <defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b35"/><stop offset=".55" stop-color="#17142e"/><stop offset="1" stop-color="#27204c"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#7067ff" stop-opacity=".43"/><stop offset="1" stop-color="#7067ff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="panel" x2=".9" y2="1"><stop stop-color="#263652"/><stop offset="1" stop-color="#171d36"/></linearGradient>
+  <linearGradient id="core" x2="1" y2="1"><stop stop-color="#67ddff"/><stop offset=".48" stop-color="#698bff"/><stop offset="1" stop-color="#b063ff"/></linearGradient>
+  <linearGradient id="land" x2="1" y2="1"><stop stop-color="#6bcbfa"/><stop offset="1" stop-color="#8567dc"/></linearGradient>
+  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#b6bcff" stroke-opacity=".065"/></pattern>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+ </defs>
+ <rect width="900" height="490" fill="url(#bg)"/><rect width="900" height="490" fill="url(#grid)"/>
+ <ellipse cx="445" cy="238" rx="300" ry="220" fill="url(#halo)"/>
+ <g font-family="'Segoe UI','Microsoft YaHei',sans-serif">
+  <text x="44" y="49" font-size="15" font-weight="600" letter-spacing="3" fill="#9db9ed">CREATIVE WORKFLOW</text>
+  <circle cx="832" cy="43" r="5" fill="#6ce4cb"/><text x="818" y="49" text-anchor="end" font-size="15" fill="#a9c7da">流程概览</text>
+  <path d="M44 67H856" stroke="#b9c6ff" stroke-opacity=".18"/>
+  <g fill="none" stroke="#80aaff" stroke-width="2">
+   <path d="M275 235H333Q351 235 360 218L385 179" stroke-dasharray="5 6"/>
+   <path d="M510 238H558Q575 238 585 220L611 187" stroke-dasharray="5 6"/>
+   <path d="M503 270Q552 318 614 295" stroke-dasharray="5 6" opacity=".6"/>
+  </g>
+  <g transform="translate(47 126)">
+   <rect width="230" height="218" rx="17" fill="url(#panel)" stroke="#7d9ad2" stroke-opacity=".55"/>
+   <rect x="18" y="18" width="34" height="34" rx="9" fill="#5279bb" fill-opacity=".4"/>
+   <path d="M28 27h12v17H28z M31 31h7 M31 35h7 M31 39h5" fill="none" stroke="#b7daff" stroke-width="1.6" stroke-linecap="round"/>
+   <text x="63" y="41" font-size="21" font-weight="600" fill="#e5eeff">脚本输入</text>
+   <g stroke="#aabfe9" stroke-width="5" stroke-linecap="round" opacity=".45">
+    <path d="M22 83h171 M22 101h143 M22 119h158 M22 137h106"/>
+   </g>
+   <rect x="18" y="164" width="104" height="29" rx="8" fill="#435983"/><text x="70" y="184" font-size="15" text-anchor="middle" fill="#d3e5ff">剧情上下文</text>
+  </g>
+  <g transform="translate(443 236)">
+   <circle r="91" fill="none" stroke="#7d8fff" stroke-opacity=".23"/><circle r="77" fill="none" stroke="#9da8ff" stroke-opacity=".48" stroke-dasharray="3 7"/>
+   <circle r="62" fill="url(#core)" opacity=".65" filter="url(#glow)"/>
+   <circle r="58" fill="#21284d" stroke="url(#core)" stroke-width="3"/>
+   <path d="M0-30 27-15 27 15 0 30-27 15-27-15Z M0-30V0 M-27-15 0 0 27-15 M0 0V30" fill="none" stroke="#b7dbff" stroke-width="2.6" stroke-linejoin="round"/>
+   <circle cx="0" cy="0" r="5" fill="#e2f3ff"/>
+   <text y="119" text-anchor="middle" font-size="23" font-weight="700" fill="#eef2ff">Agent 编排</text>
+   <text y="143" text-anchor="middle" font-size="15" fill="#a7b9ef">状态与记忆</text>
+  </g>
+  <g transform="translate(613 119)">
+   <rect x="12" y="12" width="238" height="218" rx="17" fill="#242345" stroke="#7169b7" stroke-opacity=".5"/>
+   <rect width="238" height="218" rx="17" fill="url(#panel)" stroke="#9988d8" stroke-opacity=".75"/>
+   <text x="19" y="37" font-size="21" font-weight="600" fill="#ece8ff">分镜输出</text>
+   <g transform="translate(18 54)">
+    <rect width="202" height="98" rx="9" fill="url(#land)"/>
+    <circle cx="150" cy="25" r="14" fill="#e1d7ff" opacity=".8"/>
+    <path d="M0 78 45 34 88 72 124 43 202 85V98H0Z" fill="#394781" opacity=".8"/>
+    <path d="M0 85 55 63 103 83 150 61 202 79V98H0Z" fill="#252b59"/>
+    <path d="M12 14v13 M12 14h13 M189 14h-13 M189 14v13 M12 84h13 M12 84V71 M189 84v-13 M189 84h-13" stroke="#e5e5ff" fill="none" stroke-width="1.6"/>
+   </g>
+   <g fill="#6679ad"><rect x="18" y="165" width="55" height="31" rx="6"/><rect x="80" y="165" width="55" height="31" rx="6"/><rect x="142" y="165" width="55" height="31" rx="6"/></g>
+   <path d="m23 190 15-15 15 10 15-7 M85 190l13-12 17 8 15-12 M147 190l15-13 14 10 15-9" fill="none" stroke="#b9c9ff" stroke-width="2"/>
+  </g>
+  <path d="M44 423H856" stroke="#b9c6ff" stroke-opacity=".18"/>
+  <text x="44" y="457" font-size="16" fill="#a7b9df">叙事创作 · 流程示意</text>
+  <text x="856" y="457" text-anchor="end" font-size="14" letter-spacing="2" fill="#858ec0">01 — 03</text>
+ </g>
+</svg>

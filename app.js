@@ -66,20 +66,9 @@ $$('[data-copy]').forEach(b=>b.onclick=async()=>{
  }
  toast(b.dataset.copy.includes('@')?'已复制邮箱':'已复制手机号')
 });
-function network(){
- let paths='',nodes='';
- for(let i=0;i<38;i++){
-  const a=i/37;
-  paths+='<path d="M-40 '+(190+a*190)+' C 220 '+(220-a*360)+', 310 '+(640-a*370)+', 490 '+(210-a*47)+' S 780 '+(100+a*385)+' 950 124" fill="none" stroke="url(#beam)" stroke-width="1.55"/>';
- }
- [[227,146,54,'角色'],[476,231,65,'事件'],[707,123,50,'道具']].forEach(([x,y,r,name])=>{
-  nodes+='<g transform="translate('+x+' '+y+')"><circle r="'+(r+13)+'" fill="none" stroke="#cfb6ff" stroke-opacity=".38"/><circle r="'+r+'" fill="url(#gem)" stroke="#ddd9ff" stroke-width="2"/><circle r="'+(r-6)+'" fill="none" stroke="#efdeff" stroke-opacity=".38"/><text y="10" text-anchor="middle" font-size="29" font-weight="600" fill="#fff">'+name+'</text></g>';
- });
- return '<svg aria-hidden="true" class="network" viewBox="0 0 900 490" style="stroke:none"><defs><linearGradient id="beam"><stop stop-color="#3d8fff" stop-opacity="0.1"/><stop offset=".37" stop-color="#709dff" stop-opacity=".94"/><stop offset=".7" stop-color="#bb68ff" stop-opacity=".98"/><stop offset="1" stop-color="#6976ff" stop-opacity=".12"/></linearGradient><radialGradient id="gem" cx=".38" cy=".32" r=".74"><stop stop-color="#9ca9ff"/><stop offset=".25" stop-color="#6049b6"/><stop offset=".76" stop-color="#27125a"/><stop offset="1" stop-color="#8649f3"/></radialGradient></defs>'+paths+'<path d="M227 146 476 231 707 123" stroke="#f4e9ff" stroke-width="2.5" stroke-dasharray="5 9"/>'+nodes+'</svg>';
-}
 function card(p){
  let visual;
- if(p.id==='story')visual=network();
+ if(p.id==='story')visual='<img alt="" decoding="async" data-src="'+(window.portfolioAssets?.['creative-workflow.svg']||'assets/creative-workflow.svg')+'">';
  else if(p.id==='vecto')visual='<span class="phones">'+['dashboard.png','studio.png','threads.jpg'].map(f=>'<img alt="" decoding="async" data-src="'+thumbnail(f)+'">').join('')+'</span>';
  else visual='<img alt="" decoding="async" data-src="'+thumbnail(p.photo)+'">';
  return '<button class="project" data-project="'+p.id+'" aria-haspopup="dialog"><span class="preview '+p.id+'">'+visual+'</span><span class="project-name"><strong>'+p.name+'</strong>'+icon('plus')+'</span><span class="project-desc">'+p.tagline+'</span></button>';
@@ -233,7 +222,7 @@ function showProject(id){
  if(!p)return;
  releaseMotion();releaseMotion=()=>{};
  $$('#detail video').forEach(v=>v.pause());
- const cta=p.url?'<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+icon('external')+'访问项目</a>':'<a class="btn primary" href="'+asset('narrative.pdf')+'" download="短剧脚本Agent-叙事世界模型案例.pdf">'+icon('download')+'下载案例 PDF</a>';
+ const cta=p.url?'<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+icon('external')+'访问项目</a>':'<a class="btn primary" href="'+asset('narrative.pdf')+'" download="Agent驱动自动化创作平台-叙事世界模型案例.pdf">'+icon('download')+'下载案例 PDF</a>';
  $('#detail').innerHTML='<p class="over">'+p.kicker+'</p><h2 id="project-title">'+p.name+'</h2><p class="case-sub">'+p.type+'</p><div class="case-intro">'+p.intro+'</div><div class="case-visual"></div><div class="detail-body">'+p.body.map(([h,d])=>'<h3>'+h+'</h3><p>'+d+'</p>').join('')+'</div><div class="actions">'+cta+'<button class="btn secondary" id="next-project">下一个项目</button></div>';
  if(p.id==='story')renderStory();else gallery(p);
  $('#next-project').onclick=()=>showProject(projects[(projects.indexOf(p)+1)%projects.length].id);

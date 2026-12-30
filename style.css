@@ -92,6 +92,7 @@ h3{font-size:clamp(1.25rem,1.64vw,1.78rem);line-height:1.45;letter-spacing:-.025
 .preview>img,.preview .phones,.preview .network{transition:transform .6s cubic-bezier(.2,.75,.22,1)}
 .project:hover .preview>img,.project:hover .phones,.project:hover .network{transform:scale(1.045)}
 .preview>img{width:100%;height:100%;object-fit:cover;position:absolute}
+.preview>img[data-src]{aspect-ratio:2.07;min-height:1px}
 .preview.orbita{background:radial-gradient(ellipse at 55% 135%,#a47532,#261e16 65%,#151517)}
 .preview.orbita>img,.preview.clinic>img,.preview.union>img{width:86%;height:auto;border:1px solid #ffffff3b;border-radius:9px;box-shadow:0 10px 50px #0005}
 .preview.clinic{background:linear-gradient(135deg,#d6ebdc,#779886)}
@@ -99,6 +100,7 @@ h3{font-size:clamp(1.25rem,1.64vw,1.78rem);line-height:1.45;letter-spacing:-.025
 .preview.vecto{background:linear-gradient(132deg,#305aa3,#a1d6fe 54%,#3a61a9)}
 .phones{display:flex;position:absolute;top:9%;width:100%;align-items:center;justify-content:center;gap:3%}
 .phones>img{width:26%;border-radius:12% / 6%;box-shadow:0 10px 24px #0005;border:clamp(3px,.38vw,7px) solid #102135}
+.phones>img{aspect-ratio:583 / 1120}
 .phones>img:first-child{transform:rotate(-9deg) translateY(11%)}
 .phones>img:last-child{transform:rotate(9deg) translateY(11%)}
 .preview.story{background:radial-gradient(ellipse at 48% 80%,#412776,#100e2f 65%,#0c0f20)}

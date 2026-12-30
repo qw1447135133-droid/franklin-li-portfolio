@@ -3,18 +3,18 @@
  const ctx=canvas.getContext('2d');
  if(!ctx){control.hidden=true;return}
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=reduce.matches,visible=true,last=0,clock=0,req=0,particles=[],w=0,h=0,px=.67,py=.43,over=false;
+ let paused=reduce.matches,visible=true,ready=document.readyState==='complete',last=0,clock=0,req=0,particles=[],w=0,h=0,px=.67,py=.43,over=false;
  const cursor={x:.67,y:.43};
  const tau=2*Math.PI;
  let seed=113;
  function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
  function resize(){
    w=hero.clientWidth; h=hero.offsetHeight;
-   const scale=Math.min(2,devicePixelRatio||1);
+   const scale=Math.min(1.5,devicePixelRatio||1);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
    ctx.setTransform(scale,0,0,scale,0,0);
    seed=113;
-   particles=Array.from({length:Math.round(Math.min(980,w*h/1420))},()=>({
+   particles=Array.from({length:Math.round(Math.min(480,w*h/1900))},()=>({
      x:rand(),y:rand(),depth:rand(),phase:rand()*tau,speed:rand()*.9+.2
    }));
    draw()
@@ -50,8 +50,8 @@
      const y=h*(.63+.027*j-.35*u+.095*Math.sin(6.2*u+.3*j+t*.22))+(py-.48)*39*(1-u);
      return [x,y]
     };
-    for(let k=0;k<112;k++){
-     const u=(k/112+t*(.009+.001*j)+.021*j)%1;
+    for(let k=0;k<64;k++){
+     const u=(k/64+t*(.009+.001*j)+.021*j)%1;
      const [x,y]=stream(u);
      ctx.globalAlpha=(.18+.14*Math.sin(k*3.7+j*2.3))*Math.min(1,u*2.2);
      ctx.fillStyle='#6ca5ff';ctx.fillRect(x,y,k%16===0?2:1.1,1);
@@ -63,8 +63,8 @@
    ctx.globalAlpha=1
  }
  function animate(now){
-   if(!visible||paused||document.hidden){req=0;return}
-   if(now-last>32){
+   if(!ready||!visible||paused||document.hidden){req=0;return}
+   if(now-last>(w<=660?55:41)){
     clock+=Math.min(.07,(now-last)/1000);last=now;
     px+=(cursor.x-px)*.095;py+=(cursor.y-py)*.095;
     draw()
@@ -77,7 +77,7 @@
    control.classList.toggle('off',paused);
    control.title=paused?'播放粒子动效':'暂停粒子动效';
    control.setAttribute('aria-label',control.title);
-   if(!paused&&visible&&!document.hidden)req=requestAnimationFrame(animate);
+   if(ready&&!paused&&visible&&!document.hidden)req=requestAnimationFrame(animate);
  }
  hero.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch')return;
@@ -88,6 +88,7 @@
  control.onclick=()=>{paused=!paused;update()};
  reduce.addEventListener('change',()=>{paused=reduce.matches;update()});
  document.addEventListener('visibilitychange',update);
+ addEventListener('load',()=>{ready=true;update()},{once:true});
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update()}).observe(hero);
  new ResizeObserver(resize).observe(hero);
  resize();update();

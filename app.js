@@ -1,7 +1,10 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const asset=file=>window.portfolioAssets?.[file]||'assets/'+file;
+const stills=new Set(['orbita.jpg','market.png','strategies.png','dashboard.png','studio.png','threads.jpg','synbio.webp','habitat.webp','aestpulse.png','clinic.png','property.jpg','compare.jpg']);
+const stem=file=>file.replace(/\.[^.]+$/,'');
+const asset=file=>window.portfolioAssets?.[file]||'assets/'+(stills.has(file)?'details/'+stem(file)+'.webp':file);
+const thumbnail=file=>window.portfolioAssets?.[file]||'assets/thumbs/'+stem(file)+'.webp';
 const bar=$('#topbar'), nav=$('#navigation'), menu=$('#menuButton');
 function setMenu(state=false){
  bar.classList.toggle('expanded',state);
@@ -75,12 +78,21 @@ function network(){
 function card(p){
  let visual;
  if(p.id==='story')visual=network();
- else if(p.id==='vecto')visual='<span class="phones">'+['dashboard.png','studio.png','threads.jpg'].map(f=>'<img src="'+asset(f)+'" alt="" loading="lazy">').join('')+'</span>';
- else visual='<img alt="" loading="lazy" src="'+asset(p.photo)+'">';
+ else if(p.id==='vecto')visual='<span class="phones">'+['dashboard.png','studio.png','threads.jpg'].map(f=>'<img alt="" decoding="async" data-src="'+thumbnail(f)+'">').join('')+'</span>';
+ else visual='<img alt="" decoding="async" data-src="'+thumbnail(p.photo)+'">';
  return '<button class="project" data-project="'+p.id+'" aria-haspopup="dialog"><span class="preview '+p.id+'">'+visual+'</span><span class="project-name"><strong>'+p.name+'</strong>'+icon('plus')+'</span><span class="project-desc">'+p.tagline+'</span></button>';
 }
 const list=$('#project-list');
 list.innerHTML=projects.map(card).join('');
+// Keep project cards in the layout, and request their images only near the viewport.
+const previews=$$('.preview img[data-src], .bio img[data-src]');
+function loadPreview(img){img.src=img.dataset.src;delete img.dataset.src}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){loadPreview(entry.target);observer.unobserve(entry.target)}});
+ },{rootMargin:'180px 0px'});
+ previews.forEach(img=>observer.observe(img));
+}else previews.forEach(loadPreview);
 list.onclick=e=>{const b=e.target.closest('[data-project]');if(b)showProject(b.dataset.project)};
 $$('.filter button').forEach(b=>b.onclick=()=>{
  const tag=b.dataset.tag;
@@ -119,14 +131,23 @@ function gallery(p){
    if(!reduced)video.play().catch(()=>{});
   }else{
    const picture=document.createElement('img');picture.alt=alt(i);
-   picture.src=asset(motion?.kind==='animated'&&reduced?motion.poster:file);
+   picture.src=asset(motion?.kind==='animated'?motion.poster:file);
    screen.append(picture);
    if(motion?.kind==='animated'){
     let playing=!reduced;
+    const animation=new Image();
+    animation.decoding='async';
+    animation.onload=()=>{if(playing&&picture.isConnected)picture.src=animation.src};
+    animation.onerror=()=>{playing=false;update()};
+    const play=()=>{
+     if(animation.complete&&animation.naturalWidth)picture.src=animation.src;
+     else if(!animation.src)animation.src=asset(file);
+    };
     const toggle=document.createElement('button');
     const update=()=>{toggle.textContent=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-pressed',String(playing))};
-    toggle.onclick=()=>{playing=!playing;picture.src=asset(playing?file:motion.poster);update()};
-    update();note.append(toggle)
+    toggle.onclick=()=>{playing=!playing;if(playing)play();else picture.src=asset(motion.poster);update()};
+    update();note.append(toggle);
+    if(playing)play()
    }
   }
   if(motion){const credit=document.createElement('span');credit.textContent=motion.credit;note.prepend(credit)}

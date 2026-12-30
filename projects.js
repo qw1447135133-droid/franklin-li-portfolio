@@ -1,5 +1,28 @@
 const projects = [
  {
+  id:"atlas",name:"Life Atlas",type:"生命科学图谱交互设计 Demo",tags:["design"],url:"https://qw1447135133-droid.github.io/life-atlas/",photo:"synbio.webp",
+  tagline:"三维生命科学图谱与交互式生物图鉴",kicker:"3D · INTERACTION",
+  intro:"这个前端设计 Demo 将我在产品动画中积累的镜头设计经验，用在了网页交互上。浏览者可以自己控制视角，选择想要观察的细节。",
+  body:[
+   ["空间探索","在生命图谱里，拖动、旋转和缩放三维模型，观察不同层次的空间关系。"],
+   ["局部标注","在生物图鉴里，物种缩略图用来切换场景。点击画面上的标注，可以查看眼斑、耳廓与前掌等局部特征。"]
+  ],
+  gallery:[["life-atlas-motion.webp","首页动态演示"],["habitat.webp","生物图鉴"]],
+  motion:{0:{kind:"animated",poster:"synbio.webp",credit:"动画来自 Life Atlas GitHub 仓库"}}
+ },
+ {
+  id:"bgi",name:"BGI Atlas",type:"时空组学互动研究展",tags:["design","ai"],url:"https://qw1447135133-droid.github.io/bgi-atlas/",sourceUrl:"https://github.com/qw1447135133-droid/bgi-atlas",photo:"bgi-cover.webp",
+  tagline:"科研图谱交互与 3D DNA 展览",kicker:"SCIENCE · INTERACTION",
+  intro:"我将六项时空组学研究整理成互动展屏，设计图谱浏览、局部放大和研究出处查阅体验，并用 3D DNA 场景串联展览。",
+  body:[
+   ["图谱交互","为小鼠、斑马鱼、果蝇等六项研究设计展签与切换流程。观众可对照透光和原色、缩放图像，并查看关联图版。"],
+   ["三维展览","用 Three.js 构建沿无穷形路径延伸的 DNA 双螺旋，加入拖动旋转、扫描与重组动效。为低性能设备提供 Canvas 展示模式。"],
+   ["资料来源","展览使用公开研究图谱，项目仓库列出了原图和论文出处。该作品为独立制作的互动展示。"]
+  ],
+  gallery:[["bgi-tour.webp","交互演示"],["bgi-fish.webp","斑马鱼图谱"],["bgi-leaf.webp","叶片图谱"],["bgi-dna.webp","DNA 全景"]],
+  motion:{0:{kind:"animated",poster:"bgi-cover.webp",credit:"仓库交互演示 · 约 10 秒循环"}}
+ },
+ {
   id:"orbita",name:"金衡 Orbita",type:"加密舆情与策略研究平台",tags:["ai"],url:"https://orbita-info.com/",
   tagline:"加密舆情与量化策略研究",kicker:"FINTECH · AI",photo:"orbita.jpg",
   intro:"从市场舆情到量化策略，交易者需要判断一段收益究竟来自策略本身，还是市场整体上涨。我独立完成了平台的产品设计、全栈开发与上线。",
@@ -30,17 +53,6 @@ const projects = [
   ]
  },
  {
-  id:"atlas",name:"Life Atlas",type:"生命科学图谱交互设计 Demo",tags:["design"],url:"https://qw1447135133-droid.github.io/life-atlas/",photo:"synbio.webp",
-  tagline:"三维生命科学图谱与交互式生物图鉴",kicker:"3D · INTERACTION",
-  intro:"这个前端设计 Demo 将我在产品动画中积累的镜头设计经验，用在了网页交互上。浏览者可以自己控制视角，选择想要观察的细节。",
-  body:[
-   ["空间探索","在生命图谱里，拖动、旋转和缩放三维模型，观察不同层次的空间关系。"],
-   ["局部标注","在生物图鉴里，物种缩略图用来切换场景。点击画面上的标注，可以查看眼斑、耳廓与前掌等局部特征。"]
-  ],
-  gallery:[["life-atlas-motion.webp","首页动态演示"],["habitat.webp","生物图鉴"]],
-  motion:{0:{kind:"animated",poster:"synbio.webp",credit:"动画来自 Life Atlas GitHub 仓库"}}
- },
- {
   id:"clinic",name:"美派 CRM",type:"医美客户管理聚合系统",tags:["product"],url:"https://aestpulse.com/",photo:"aestpulse.png",
   tagline:"连锁医美机构的 SaaS 管理平台",kicker:"B2B · SAAS",
   intro:"我为连锁医美机构独立完成产品设计、开发和上线，把会员预约、分店排程与总部权限管理整合到同一系统。",
@@ -50,18 +62,6 @@ const projects = [
   ],
   gallery:[["crm-home-quick.webp","首页动态演示"],["clinic.png","运营流程"]],
   motion:{0:{kind:"animated",poster:"crm-home-quick-poster.webp",credit:"会员预约与门店同步 · 约 6 秒循环"}}
- },
- {
-  id:"bgi",name:"BGI Atlas",type:"时空组学互动研究展",tags:["design","ai"],url:"https://qw1447135133-droid.github.io/bgi-atlas/",sourceUrl:"https://github.com/qw1447135133-droid/bgi-atlas",photo:"bgi-cover.webp",
-  tagline:"科研图谱交互与 3D DNA 展览",kicker:"SCIENCE · INTERACTION",
-  intro:"我将六项时空组学研究整理成互动展屏，设计图谱浏览、局部放大和研究出处查阅体验，并用 3D DNA 场景串联展览。",
-  body:[
-   ["图谱交互","为小鼠、斑马鱼、果蝇等六项研究设计展签与切换流程。观众可对照透光和原色、缩放图像，并查看关联图版。"],
-   ["三维展览","用 Three.js 构建沿无穷形路径延伸的 DNA 双螺旋，加入拖动旋转、扫描与重组动效。为低性能设备提供 Canvas 展示模式。"],
-   ["资料来源","展览使用公开研究图谱，项目仓库列出了原图和论文出处。该作品为独立制作的互动展示。"]
-  ],
-  gallery:[["bgi-tour.webp","交互演示"],["bgi-fish.webp","斑马鱼图谱"],["bgi-leaf.webp","叶片图谱"],["bgi-dna.webp","DNA 全景"]],
-  motion:{0:{kind:"animated",poster:"bgi-cover.webp",credit:"仓库交互演示 · 约 10 秒循环"}}
  }
 ];
 

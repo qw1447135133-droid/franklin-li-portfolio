@@ -5,6 +5,7 @@ const stills=new Set(['orbita.jpg','market.png','strategies.png','dashboard.png'
 const stem=file=>file.replace(/\.[^.]+$/,'');
 const asset=file=>window.portfolioAssets?.[file]||'assets/'+(stills.has(file)?'details/'+stem(file)+'.webp':file);
 const thumbnail=file=>window.portfolioAssets?.[file]||'assets/thumbs/'+stem(file)+'.webp';
+let releaseMotion=()=>{};
 const bar=$('#topbar'), nav=$('#navigation'), menu=$('#menuButton');
 function setMenu(state=false){
  bar.classList.toggle('expanded',state);
@@ -48,6 +49,7 @@ $$('dialog').forEach(d=>{
   if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)) d.close();
  });
  d.addEventListener('close',()=>{
+  if(d.id==='project')releaseMotion();
   d.querySelectorAll('video').forEach(v=>v.pause());
   if(d.contains($('#toast')))$('#toast').classList.remove('on')
  });
@@ -93,6 +95,49 @@ if('IntersectionObserver' in window){
  },{rootMargin:'180px 0px'});
  previews.forEach(img=>observer.observe(img));
 }else previews.forEach(loadPreview);
+// Warm animated project media when there is clear intent to view it.
+const motionFiles=new Map();
+function motionFile(file,priority='low'){
+ if(location.protocol==='file:'||!window.fetch)return Promise.resolve(null);
+ let entry=motionFiles.get(file);
+ if(!entry){
+  entry={ready:false};
+  entry.promise=fetch(asset(file),{priority}).then(response=>response.ok?response.blob():null)
+   .catch(()=>null).then(blob=>{
+    entry.ready=!!blob;
+    if(!blob&&motionFiles.get(file)===entry)motionFiles.delete(file);
+    return blob
+   });
+  motionFiles.set(file,entry)
+ }
+ return entry.promise
+}
+function canWarmMotion(){
+ const connection=navigator.connection;
+ return !matchMedia('(prefers-reduced-motion: reduce)').matches && !connection?.saveData &&
+  !['slow-2g','2g'].includes(connection?.effectiveType)
+}
+function warmProject(id){
+ const project=projects.find(p=>p.id===id);
+ if(location.protocol!=='file:'&&canWarmMotion()&&project?.motion?.[0]?.kind==='animated')motionFile(project.gallery[0][0]);
+}
+$$('.project').forEach(card=>{
+ let hoverTimer;
+ const warm=()=>warmProject(card.dataset.project);
+ card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(warm,160)});
+ card.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+ card.addEventListener('focusin',warm);
+ card.addEventListener('pointerdown',warm,{passive:true});
+});
+// Start the small CRM download as visitors approach or choose the work section.
+$$('a[href="#work"]').forEach(link=>link.addEventListener('click',()=>warmProject('clinic')));
+const workSection=$('#work');
+if(workSection&&'IntersectionObserver' in window){
+ const nearWork=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){warmProject('clinic');nearWork.unobserve(entry.target)}});
+ },{threshold:0.01});
+ nearWork.observe(workSection);
+}
 list.onclick=e=>{const b=e.target.closest('[data-project]');if(b)showProject(b.dataset.project)};
 $$('.filter button').forEach(b=>b.onclick=()=>{
  const tag=b.dataset.tag;
@@ -118,6 +163,7 @@ function gallery(p){
  const alt=i=>p.name+' · '+p.gallery[i][1];
  $('.case-visual').innerHTML='<div class="gallery '+(narrow?'portrait':'')+'"><figure class="screen"></figure></div><div class="media-note"></div><div class="gallery-tabs" role="group" aria-label="切换项目画面">'+p.gallery.map(([,t])=>'<button>'+t+'</button>').join('')+'</div>';
  const select=i=>{
+  releaseMotion();releaseMotion=()=>{};
   const screen=$('.gallery .screen'),[file]=p.gallery[i],motion=p.motion?.[i],note=$('.media-note');
   screen.querySelectorAll('video').forEach(v=>v.pause());
   screen.replaceChildren();note.replaceChildren();note.hidden=!motion;
@@ -134,18 +180,26 @@ function gallery(p){
    picture.src=asset(motion?.kind==='animated'?motion.poster:file);
    screen.append(picture);
    if(motion?.kind==='animated'){
-    let playing=!reduced;
-    const animation=new Image();
-    animation.decoding='async';
-    animation.onload=()=>{if(playing&&picture.isConnected)picture.src=animation.src};
-    animation.onerror=()=>{playing=false;update()};
+    let playing=!reduced,attempt=0,objectUrl=null;
+    const stop=()=>{
+     attempt++;
+     if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}
+    };
+    releaseMotion=()=>{playing=false;stop()};
     const play=()=>{
-     if(animation.complete&&animation.naturalWidth)picture.src=animation.src;
-     else if(!animation.src)animation.src=asset(file);
+     const current=++attempt;
+     motionFile(file,'high').then(blob=>{
+      if(!playing||current!==attempt||!screen.contains(picture))return;
+      const animation=new Image();animation.alt=alt(i);animation.decoding='async';
+      animation.onload=()=>{if(playing&&current===attempt&&screen.contains(picture))screen.replaceChildren(animation)};
+      animation.onerror=()=>{if(current===attempt&&screen.contains(picture)){playing=false;stop();update()}};
+      // A fresh object URL starts the animation at its first frame on every opening.
+      animation.src=blob?(objectUrl=URL.createObjectURL(blob)):asset(file)
+     })
     };
     const toggle=document.createElement('button');
     const update=()=>{toggle.textContent=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-pressed',String(playing))};
-    toggle.onclick=()=>{playing=!playing;if(playing)play();else picture.src=asset(motion.poster);update()};
+    toggle.onclick=()=>{playing=!playing;if(playing)play();else{stop();screen.replaceChildren(picture)}update()};
     update();note.append(toggle);
     if(playing)play()
    }
@@ -159,6 +213,7 @@ function gallery(p){
 function showProject(id){
  const p=projects.find(x=>x.id===id);
  if(!p)return;
+ releaseMotion();releaseMotion=()=>{};
  $$('#detail video').forEach(v=>v.pause());
  const cta=p.url?'<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+icon('external')+'访问项目</a>':'<a class="btn primary" href="'+asset('narrative.pdf')+'" download="短剧脚本Agent-叙事世界模型案例.pdf">'+icon('download')+'下载案例 PDF</a>';
  $('#detail').innerHTML='<p class="over">'+p.kicker+'</p><h2 id="project-title">'+p.name+'</h2><p class="case-sub">'+p.type+'</p><div class="case-intro">'+p.intro+'</div><div class="case-visual"></div><div class="detail-body">'+p.body.map(([h,d])=>'<h3>'+h+'</h3><p>'+d+'</p>').join('')+'</div><div class="actions">'+cta+'<button class="btn secondary" id="next-project">下一个项目</button></div>';

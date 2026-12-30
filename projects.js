@@ -48,8 +48,8 @@ const projects = [
    ["门店协作","顾客在线选择服务项目与时段，门店团队根据排程提供服务。会员资料、服务记录与回访信息贯穿整个流程。"],
    ["企业与分销","梳理总部和分店的职责，按角色划分数据访问范围。企业可自定义会员端，分销商负责服务开通、管理员授权和续费。"]
   ],
-  gallery:[["crm-home-loop.webp","首页动态演示"],["clinic.png","运营流程"]],
-  motion:{0:{kind:"animated",poster:"crm-home-poster.webp",credit:"会员预约与门店同步 · 约 8 秒循环"}}
+  gallery:[["crm-home-quick.webp","首页动态演示"],["clinic.png","运营流程"]],
+  motion:{0:{kind:"animated",poster:"crm-home-quick-poster.webp",credit:"会员预约与门店同步 · 约 6 秒循环"}}
  },
  {
   id:"property",name:"日本不动产",type:"全球智慧查询网站",tags:["design"],url:"https://www.manuvip.com/",photo:"property.jpg",

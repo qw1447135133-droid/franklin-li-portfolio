@@ -151,10 +151,28 @@ function renderStory(){
  ['姐姐留着钥匙','姐姐','姐姐从包里摸出钥匙，拧开门锁，顺手按亮了玄关的灯。'],
  ['弟弟归还钥匙','姐姐','姐姐拿出午后弟弟还给她的钥匙，打开了家门。']
  ];
- $('.case-visual').innerHTML='<div class="scene"><span class="scene-caption">剧情记忆 · 交互示例</span><p>姐弟俩只有一把家门钥匙。早晨，钥匙在姐姐手中。选择接下来发生的事件。</p><div class="scenario">'+steps.map(([title])=>'<button>'+title+'</button>').join('')+'</div><div class="result" aria-live="polite"></div><small>示例按预设剧情切换，演示状态如何约束下一场续写。</small></div>';
+ $('.case-visual').innerHTML='<div class="scene"><span class="scene-caption">剧情记忆 · 交互示例</span><p>姐弟俩只有一把家门钥匙。早晨，钥匙在姐姐手中。选择接下来发生的事件。</p><div class="scenario">'+steps.map(([title])=>'<button>'+title+'</button>').join('')+'</div><div class="result"><b></b><p class="typed" aria-hidden="true"></p></div><div class="story-announcement" role="status" aria-live="polite" aria-atomic="true"></div><small>示例按预设剧情切换，演示状态如何约束下一场续写。</small></div>';
+ const scene=$('.scene'), output=scene.querySelector('.typed'), status=scene.querySelector('.story-announcement');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0;
  const update=i=>{
+  cancelAnimationFrame(frame);
   $$('.scenario button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  $('.scene .result').innerHTML='<b>当前持有人 · '+steps[i][1]+'</b><p>傍晚，姐姐独自回到家门前。'+steps[i][2]+'</p>';
+  const heading='当前持有人 · '+steps[i][1], text='傍晚，姐姐独自回到家门前。'+steps[i][2];
+  scene.querySelector('.result b').textContent=heading;
+  status.textContent=heading+'。'+text;
+  output.textContent='';output.classList.remove('typing');
+  if(reduced.matches){output.textContent=text;return}
+  const chars=Array.from(text), start=performance.now();
+  output.classList.add('typing');output.textContent=chars[0];
+  const draw=now=>{
+   if(!scene.isConnected||!$('#project').open)return;
+   const count=reduced.matches?chars.length:Math.min(chars.length,1+Math.floor((now-start)/32));
+   output.textContent=chars.slice(0,count).join('');
+   if(count<chars.length)frame=requestAnimationFrame(draw);
+   else output.classList.remove('typing');
+  };
+  frame=requestAnimationFrame(draw);
  };
  $$('.scenario button').forEach((b,i)=>b.onclick=()=>update(i));update(0);
 }

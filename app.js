@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
-const stills=new Set(['orbita.jpg','market.png','strategies.png','dashboard.png','studio.png','threads.jpg','synbio.webp','habitat.webp','aestpulse.png','clinic.png','property.jpg','compare.jpg']);
+const stills=new Set(['orbita.jpg','market.png','strategies.png','dashboard.png','studio.png','threads.jpg','synbio.webp','habitat.webp','aestpulse.png','clinic.png']);
 const stem=file=>file.replace(/\.[^.]+$/,'');
 const asset=file=>window.portfolioAssets?.[file]||'assets/'+(stills.has(file)?'details/'+stem(file)+'.webp':file);
 const thumbnail=file=>window.portfolioAssets?.[file]||'assets/thumbs/'+stem(file)+'.webp';
@@ -270,7 +270,8 @@ function showProject(id){
  releaseMotion();releaseMotion=()=>{};
  $$('#detail video').forEach(v=>v.pause());
  const cta=p.url?'<a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+p.url+'">'+icon('external')+'访问项目</a>':'<a class="btn primary" href="'+asset('narrative.pdf')+'" download="Agent驱动自动化创作平台-叙事世界模型案例.pdf">'+icon('download')+'下载案例 PDF</a>';
- $('#detail').innerHTML='<p class="over">'+p.kicker+'</p><h2 id="project-title">'+p.name+'</h2><p class="case-sub">'+p.type+'</p><div class="case-intro">'+p.intro+'</div><div class="case-visual"></div><div class="detail-body">'+p.body.map(([h,d])=>'<h3>'+h+'</h3><p>'+d+'</p>').join('')+'</div><div class="actions">'+cta+'<button class="btn secondary" id="next-project">下一个项目</button></div>';
+ const source=p.sourceUrl?'<a class="btn secondary" target="_blank" rel="noopener noreferrer" href="'+p.sourceUrl+'">'+icon('external')+'查看 GitHub 仓库</a>':'';
+ $('#detail').innerHTML='<p class="over">'+p.kicker+'</p><h2 id="project-title">'+p.name+'</h2><p class="case-sub">'+p.type+'</p><div class="case-intro">'+p.intro+'</div><div class="case-visual"></div><div class="detail-body">'+p.body.map(([h,d])=>'<h3>'+h+'</h3><p>'+d+'</p>').join('')+'</div><div class="actions">'+cta+source+'<button class="btn secondary" id="next-project">下一个项目</button></div>';
  if(p.id==='story')renderStory();else gallery(p);
  $('#next-project').onclick=()=>showProject(projects[(projects.indexOf(p)+1)%projects.length].id);
  const d=$('#project');

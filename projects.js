@@ -52,14 +52,16 @@ const projects = [
   motion:{0:{kind:"animated",poster:"crm-home-quick-poster.webp",credit:"会员预约与门店同步 · 约 6 秒循环"}}
  },
  {
-  id:"property",name:"日本不动产",type:"全球智慧查询网站",tags:["design"],url:"https://www.manuvip.com/",photo:"property.jpg",
-  tagline:"跨境房源查询与对比",kicker:"PROPERTY · WEB",
-  intro:"围绕海外买家从浏览房源到咨询顾问的过程，设计房源推荐、条件筛选与详情对比体验。",
+  id:"bgi",name:"BGI Atlas",type:"时空组学互动研究展",tags:["design","ai"],url:"https://qw1447135133-droid.github.io/bgi-atlas/",sourceUrl:"https://github.com/qw1447135133-droid/bgi-atlas",photo:"bgi-cover.webp",
+  tagline:"科研图谱交互与 3D DNA 展览",kicker:"SCIENCE · INTERACTION",
+  intro:"我将六项时空组学研究整理成互动展屏，设计图谱浏览、局部放大和研究出处查阅体验，并用 3D DNA 场景串联展览。",
   body:[
-   ["房源发现","将房源图片、区域、价格、面积和户型放在同一张卡片上，让买家先做初筛。"],
-   ["选择与比较","买家可以收藏房源，结合交通条件、购房总价和租金信息进行比较，再联系顾问。"]
+   ["图谱交互","为小鼠、斑马鱼、果蝇等六项研究设计展签与切换流程。观众可对照透光和原色、缩放图像，并查看关联图版。"],
+   ["三维展览","用 Three.js 构建沿无穷形路径延伸的 DNA 双螺旋，加入拖动旋转、扫描与重组动效。为低性能设备提供 Canvas 展示模式。"],
+   ["资料来源","展览使用公开研究图谱，项目仓库列出了原图和论文出处。该作品为独立制作的互动展示。"]
   ],
-  gallery:[["property.jpg","房源推荐"],["compare.jpg","房源详情"]]
+  gallery:[["bgi-tour.webp","交互演示"],["bgi-fish.webp","斑马鱼图谱"],["bgi-leaf.webp","叶片图谱"],["bgi-dna.webp","DNA 全景"]],
+  motion:{0:{kind:"animated",poster:"bgi-cover.webp",credit:"仓库交互演示 · 约 10 秒循环"}}
  }
 ];
 

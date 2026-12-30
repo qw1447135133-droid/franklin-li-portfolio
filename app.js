@@ -127,6 +127,53 @@ if(workSection&&'IntersectionObserver' in window){
  },{threshold:0.01});
  nearWork.observe(workSection);
 }
+// After the home page loads, warm project media in small background batches.
+const preparedImages=new Map();
+function warmStill(url){
+ if(preparedImages.has(url))return preparedImages.get(url).done;
+ const image=new Image();
+ image.decoding='async';image.fetchPriority='low';
+ const done=new Promise(resolve=>{
+  image.onload=()=>{image.decode().catch(()=>{}).finally(resolve)};
+  image.onerror=()=>{preparedImages.delete(url);resolve()};
+ });
+ preparedImages.set(url,{image,done});image.src=url;
+ return done;
+}
+function scheduleProjectMedia(){
+ if(location.protocol==='file:')return;
+ const connection=navigator.connection;
+ if(connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType))return;
+ const stillUrls=new Set(),animated=new Set();
+ $$('.preview img').forEach(img=>{const url=img.dataset.src||img.getAttribute('src');if(url)stillUrls.add(url)});
+ projects.forEach(project=>{
+  (project.gallery||[]).forEach(([file],i)=>{
+   const motion=project.motion?.[i];
+   if(motion?.kind==='animated'){
+    stillUrls.add(asset(motion.poster));
+    if(canWarmMotion())animated.add(file);
+   }else if(motion?.kind==='video'){
+    if(motion.poster)stillUrls.add(asset(motion.poster));
+   }else stillUrls.add(asset(file));
+  });
+ });
+ const jobs=[...stillUrls].map(url=>()=>warmStill(url));
+ [...animated].forEach(file=>jobs.push(()=>motionFile(file)));
+ let active=0;
+ const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:1500}):setTimeout(fn,100);
+ const pump=()=>{
+  if(document.hidden){document.addEventListener('visibilitychange',()=>{if(!document.hidden)idle(pump)},{once:true});return}
+  while(active<2&&jobs.length){
+   const job=jobs.shift();active++;
+   Promise.resolve().then(job).catch(()=>{}).finally(()=>{
+    active--;if(jobs.length)idle(pump);
+   });
+  }
+ };
+ if(jobs.length)idle(pump);
+}
+if(document.readyState==='complete')scheduleProjectMedia();
+else addEventListener('load',scheduleProjectMedia,{once:true});
 list.onclick=e=>{const b=e.target.closest('[data-project]');if(b)showProject(b.dataset.project)};
 $$('.filter button').forEach(b=>b.onclick=()=>{
  const tag=b.dataset.tag;
